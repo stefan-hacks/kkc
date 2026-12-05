@@ -1,0 +1,17 @@
+{
+  "name": "kkc",
+  "version": "2.0.0",
+  "description": "Visual, VIA/QMK-style browser configurator for Kanata keyboard configs",
+  "scripts": {
+    "serve": "python3 -m http.server 8765",
+    "test": "node --test test/*.test.js",
+    "samples": "node tools/build-samples.js",
+    "check": "sh tools/check-kanata.sh"
+  },
+  "devDependencies": { "jsdom": "^26.0.0" },
+  "keywords": ["kanata", "keyboard", "remapper", "configurator", "qmk", "via", "home-row-mods"],
+  "license": "MIT",
+  "author": "Stefan Hacks",
+  "homepage": "https://github.com/stefan-hacks/kkc",
+  "repository": { "type": "git", "url": "https://github.com/stefan-hacks/kkc.git" }
+}

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="mocha">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KKC — Kanata Keyboard Configurator</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><b>K</b>KC</div>
+  <input id="name" class="title" aria-label="Layout name" value="My layout">
+  <div class="seg"><button data-view="edit" class="on">Edit</button><button data-view="all">All layers</button></div>
+  <span class="sp"></span>
+  <button id="undo" title="Undo (Ctrl+Z)">↶</button><button id="redo" title="Redo (Ctrl+Y)">↷</button>
+  <button id="new">New</button><button id="example">Example</button><button id="open">Open…</button>
+  <input id="file" type="file" accept=".kbd,.json" hidden>
+  <details class="menu"><summary class="primary">Export ▾</summary><div>
+    <button id="ex-kbd">Download .kbd</button><button id="ex-copy">Copy .kbd</button>
+    <button id="ex-svg">Image (SVG, all layers)</button><button id="ex-png">Image (PNG, all layers)</button>
+    <button id="ex-print">Print / PDF (all layers)</button><button id="ex-json">Project file (.json)</button>
+  </div></details>
+  <button id="theme" title="Toggle theme">◐</button>
+</header>
+
+<main class="app">
+  <aside class="side">
+    <h3>Layers</h3>
+    <ul id="layers" class="layers"></ul>
+    <div id="layer-tools" class="tools">
+      <button id="l-add" title="Add layer">＋</button><button id="l-ren" title="Rename">✎</button><button id="l-dup" title="Duplicate">⧉</button>
+      <button id="l-up" title="Move up">▲</button><button id="l-down" title="Move down">▼</button><button id="l-del" title="Delete">🗑</button>
+    </div>
+    <p class="hint">Drop a <code>.kbd</code> file anywhere to import it.</p>
+  </aside>
+
+  <section class="stage">
+    <div id="board" class="board"></div>
+    <div class="out">
+      <div class="outhead"><b>kanata.kbd</b><span id="status" class="ok"></span></div>
+      <pre id="kbd"></pre>
+    </div>
+  </section>
+
+  <aside class="inspect">
+    <nav class="tabs"><button data-tab="key" class="on">Key</button><button data-tab="hrm">Home-row mods</button><button data-tab="cfg">Project</button></nav>
+    <div id="panel"></div>
+  </aside>
+</main>
+
+<div id="sheet" aria-hidden="true"></div>
+<div id="toast"></div>
+<script src="js/core.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
